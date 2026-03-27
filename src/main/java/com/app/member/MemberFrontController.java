@@ -9,26 +9,37 @@ import javax.servlet.http.HttpServletResponse;
 
 import com.app.Result;
 import com.app.member.controller.MemberJoinController;
+import com.app.member.controller.MemberJoinOkController;
+import com.app.member.controller.MemberLoginController;
+import com.app.member.controller.MemberLoginOkController;
+import com.app.member.controller.MemberMyPageController;
 
 public class MemberFrontController extends HttpServlet{
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 		req.setCharacterEncoding("UTF-8");
 	    resp.setContentType("text/html; charset=utf-8;");
-		
-		
 		String target = req.getRequestURI().replace(req.getContextPath()+"/", "").split("\\.")[0];
-	
 		Result result = null;
+
+		
+		System.out.println(target);
+		
 		
 		if(target.equals("join")) {
 			result = new MemberJoinController().excute(req, resp);
 		}else if(target.equals("join-ok")) {
+			result = new MemberJoinOkController().excute(req, resp);
 		}else if(target.equals("login")) {
+			result = new MemberLoginController().excute(req, resp);
 		}else if(target.equals("login-ok")) {
+			result = new MemberLoginOkController().excute(req, resp);
 		}else if(target.equals("update")) {
 		}else if(target.equals("update-ok")) {
 		}else if(target.equals("withdraw")) {
+			
+		}else if(target.equals("my-page")) {
+			result = new MemberMyPageController().excute(req, resp);
 		}else {
 //			404 Not Found
 		}
