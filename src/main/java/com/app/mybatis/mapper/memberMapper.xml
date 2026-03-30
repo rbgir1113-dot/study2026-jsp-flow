@@ -25,11 +25,21 @@
 		WHERE ID = #{id} 
 	</select>
 	
-	<!--  -->
+	<!-- memberEmail로 회원 조회 -->
 	<select id="selectByMemberEmail" parameterType="String" resultType="MemberVO">
 		SELECT ID, MEMBER_EMAIL, MEMBER_PASSWORD, MEMBER_NAME  
 		FROM TBL_MEMBER
 		WHERE MEMBER_EMAIL = #{memberEmail} 
 	</select>
+	
+	<!-- 위와 아래 차이 성능에 대한 차이 밑에 있는 코드가 아래가 성능이 좋다-->
+	
+	<!-- memberEmail로 ID 조회 -->
+	<select id="selectIdByMemberEmail" parameterType="String" resultType="Long">
+		SELECT ID
+		FROM TBL_MEMBER
+		WHERE MEMBER_EMAIL = #{memberEmail}
+	</select>
+	
 	
 </mapper>
